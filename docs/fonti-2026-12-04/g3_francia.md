@@ -1,0 +1,105 @@
+# La Madia recipe audit · g3_francia
+
+**Baguette:** keep the 350 g dough piece and 24 °C dough target. Use five scores for the traditional reference and revise the bake instructions. **Pan brioche:** the Nanterre reference supports a richer, milk-free dough and a longer bake than the app currently gives. **Pan carré:** keep 1.8% salt and 4% sugar. Specify separate bake instructions for open and lidded moulds.
+
+Percentages below are relative to flour weight. Source quantities are reproduced in their published units. The input record does not define how `hyd` accounts for milk, eggs or preferments, or how `split` and `outHours` map to fermentation stages. I’ve kept those comparisons conditional. None of the three records exposes a yeast dose.
+
+## 1. Baguette
+
+**Origin and reference.** France. Article 2 of the 1993 *décret pain* defines *pain de tradition française* for any shape. Label Rouge LA 22/01 specifies a particular certified baguette. The Paris Grand Prix sets its own entry criteria. [Article 2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006933917/2024-10-22), [Label Rouge LA 22/01](https://info.agriculture.gouv.fr/boagri/document_administratif-7d8a96e1-4dfb-4d6a-8ef6-ae0f4abb9fe8/telechargement#page=19), [Ville de Paris](https://pressev2.paris.fr/agenda/grand-prix-de-la-meilleure-baguette-de-la-ville-de-paris-2026)
+
+### Sources
+
+- **Décret.** Wheat bread flour, water and salt, fermented with baker’s yeast and/or levain. Additives and deep-freezing during production are prohibited. The optional flour limits are 2% broad bean, 0.5% soya and 0.3% wheat malt. [French Republic, Décret n°93-1074, art. 2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006933917/2024-10-22)
+- **LR.** Per kg flour, at most 19 g salt and 10 g yeast, with 80–150 g liquid levain or 50–80 g stiff levain. Autolyse ≥90 min. Autolyse plus bulk ≥8 h direct or ≥14 h retarded, with bulk minima of 90 min or 12 h respectively and retard at 2–6 °C. Light preshape, bench rest ≤60 min, final proof ≤4 h, five scores, deck bake 17–23 min at 250–280 °C. Finished profile 50–60 cm and 250–280 g. [Ministry of Agriculture and Club Le Boulanger, Cahier des charges LA 22/01](https://info.agriculture.gouv.fr/boagri/document_administratif-7d8a96e1-4dfb-4d6a-8ef6-ae0f4abb9fe8/telechargement#page=19)
+- **Paris.** 50–55 cm, 250–270 g and a ceiling of 1.4 g salt per 100 g of bread under the 2026 competition rules. [Ville de Paris, Grand Prix de la meilleure baguette 2026](https://pressev2.paris.fr/agenda/grand-prix-de-la-meilleure-baguette-de-la-ville-de-paris-2026)
+- **Dumée.** 1,000 g flour, 680 g initial water plus 50 g bassinage, 20 g salt, 7 g yeast and 100 g liquid levain. Dough 23–24 °C. Fold at 30 min and again 30 min later, then chill at 3 °C. Divide at 350 g, rest 30–45 min, shape by hand, proof 45–60 min and bake 18–22 min. [Moulins Dumée, Tradition en pointage retardé avec levain liquide](https://moulins-dumee.com/wp-content/uploads/2025/04/TRADITION-LEVAIN.pdf#page=1)
+- **Fernandez.** 1,000 g flour, 670 g initial water plus 30 g bassinage, 18 g salt, 7 g yeast and 80 g Alcina. Dough 23–24 °C. Bulk 45 min with one fold, then 24 h at 5 °C. Lightly preshape 350 g pieces, rest 30 min, shape, proof 45–60 min at 26 °C, score five times and bake 30 min at 240 °C. [Alain Fernandez, Puratos France, Tradition française Alcina](https://www.puratos.fr/content/dam/france/documents/recipes/Tradition%20Alcina.pdf#page=1)
+- **GMP.** 1,000 g flour, 700 ±20 g water and 18 g salt, with 8 ±2 g yeast. The direct workflow uses one fold between two 45 min rests. The cold workflow offers 12–14 h at 4 °C. Divide at 300 g. Direct bench rest 20 min and cold bench rest 60 min. Shape to 40 cm, proof 45–60 min direct or 45–75 min cold at 25 °C, use one long score, and bake with steam about 20–23 min at 250 ±20 °C. [Grands Moulins de Paris, Copaline Tradition T65](https://www.grandsmoulinsdeparis.com/media/fiche_technique/46041.pdf#page=2)
+- **Teachers.** The liquid-levain method gives about 1 h final proof at 24 °C and about 20 min baking at 250 °C with steam. The scoring lesson specifies overlapping cuts for the baguette. [Association Nationale des Professeurs de Boulangerie, Baguette de tradition sur levain liquide](https://technomitron.aainb.com/recettes-2/les-pains-recettes-diagrammes/tradition-sur-levain-liquide/), [La préparation de l’enfournement](https://technomitron.aainb.com/la-cuisson/la-preparation-de-lenfournement/)
+
+| Item | La Madia | Comparison |
+|---|---|---|
+| Hydration | 68% | GMP includes 68% at the low end. Dumée’s 68% is **before** bassinage and levain. Fernandez adds 70% water before Alcina. One source supports 68% as a finished direct-dough dose. |
+| Salt, oil, leaven | 2%, 0%, dose absent | 1.8% in GMP and Fernandez, 2% in Dumée, 1.9% maximum for LR. Zero oil agrees with the décret and formulas. Dumée and Fernandez both use 0.7% yeast in their respective levain formulas. The Paris salt ceiling uses baked bread weight. |
+| Dough weight and temperature | 350 g, 24 °C | Dumée and Fernandez agree on 350 g and include 24 °C. GMP uses 300 g. Paris and LR quote baked weight. |
+| Folds and retard | Two bowl folds, 45 min interval | Dumée supports two folds at 30 min intervals before chilling. GMP and Fernandez each use one fold. The exact two-fold, 45 min bowl sequence lacks corroboration. |
+| Preshape, rest, shape | Cylinder, 20 min, 40–50 cm on floured couche | GMP supports an elongated preshape, 20 min in the direct workflow, and 40 cm. Dumée and Fernandez both support 30 min for their 350 g cold workflows. Paris and LR converge on 50–55 cm **baked**. Floured couche is also used in the French master bakers’ [*Grand Livre de la Boulangerie*]((book: Lanio, Marie, Mitaillé, Le Grand Livre de la Boulangerie)). |
+| Proof | `prefFinal` 1.5 / 1 h, `outHours` 2 h | About 1 h has multiple matches. GMP gives 45–75 min depending on the workflow. The stored pair and the 2 h total lack a verified stage mapping. |
+| Score and bake | 3–4 oblique cuts, 250 °C with steam 12 min, then 230 °C dry 10 min | LR and Fernandez agree on five scores. GMP and Teachers support steam at loading. GMP and LR both cover 22 min and 250 °C. The exact 12/10 min schedule has no match. |
+| Finish and other settings | Brown singing crust, hollow base, 45 min preheat, W 200–260, `split` 0.6, three pieces | LR supports blond-to-brown crust. The sound tests and exact preheat, W range and split lack corroboration. Three pieces is a batch setting. |
+
+**Verdict — Change.** Keep 350 g, 24 °C and approximately 22 min. Use **1.8% salt** for a default documented by GMP and Fernandez. Use **five overlapping scores** for the traditional reference. A **250 °C bake with steam at loading, about 20–23 min**, has multiple French references. Treat 68% and the exact folding and cold schedule as unverified defaults until a complete matching method is selected.
+
+## 2. Pan brioche
+
+**Origin and reference.** Nanterre, Hauts-de-Seine, Île-de-France. The CNBPF/INBP trade code describes Nanterre as equal balls in a rectangular mould. Its Parisienne has a small head on a larger ball. The code’s shared section cites 450 g each of butter and eggs per kg flour as the traditional reference. Its broader brioche section gives 350 g each of eggs and fat per kg flour as the general trade minimum. [CNBPF and INBP, Code des usages de la viennoiserie artisanale française, pp. 9–10](https://www.boulangerie.org/wp-content/uploads/2017/10/code-usages.pdf#page=10)
+
+### Sources
+
+- **Code.** Flour, eggs, butter, sugar, yeast and salt. Develop the dough before incorporating butter. The general brioche process describes one or two degassings during the first fermentation. The Nanterre method divides each loaf into four or six equal balls. [CNBPF and INBP, Code des usages](https://www.boulangerie.org/wp-content/uploads/2017/10/code-usages.pdf#page=10)
+- **Philippe.** 500 g T45, 300 g eggs, 250 g butter, 60 g sugar, 10 g salt and 20 g fresh yeast. Add salt before kneading and tempered butter after gluten development. Dough ceiling 26 °C. Rest 30 min, degas, wrap the ball and refrigerate ≥1 h or overnight. Shape cold into seven 50 g balls per loaf. Proof 2 h at 28 °C. Brush with egg and a pinch of salt. Bake 25–30 min at 180 °C fan and cool in the wooden mould. [Chef Philippe, Brioche Nanterre](https://www.meilleurduchef.com/fr/recette/brioche-nanterre.html)
+- **Alléno.** 395 g T45, four eggs, 193 g butter, 54 g sugar, 10 g salt and 16 g yeast. Add eggs gradually, then butter in pieces. Bulk 1 h, degas and fold, chill 12 h. Place eight balls in pairs, proof 45–90 min until doubled, bake 45 min at 180 °C and cool fully. The milk in the published recipe is for the separate French-toast custard. [Yannick Alléno, Brioche Nanterre perdue, from *Ma cuisine de bistrot*](https://histoire-nanterre.org/wp-content/uploads/2016/03/Brioche_de_Nanterre_le_Parisien_2mars2016.pdf#page=1)
+- **Teachers.** The base dough for several shapes, including Nanterre, uses 1,000 g gruau flour, 600 g eggs, 500 g butter, 100 g sugar, 20 g salt, 45 g yeast, 20 g whole-milk powder and 50 g water. Use cold eggs and tempered butter. Knead 6 + 6 min, then 3 min with butter, to 23–25 °C. Bulk 1 h, degas, spread shallow and chill 12–16 h at 4 °C. Proof 1–1½ h at 27 °C, brush twice, bake at 200 °C deck or 160 °C fan, about 15 min **for individual pieces**, then unmould onto a rack. [Association Nationale des Professeurs de Boulangerie, Pâte à Brioche sur Direct](https://technomitron.aainb.com/recettes-2/viennoiserie/pate-a-brioche/)
+
+| Item | La Madia | Comparison |
+|---|---|---|
+| Hydration, liquid milk, oil | 49.5%, 15%, 0% | Philippe and Alléno add zero water and zero milk to the dough. Teachers add 5% water and 2% milk powder. All use butter as the dough fat. No direct equivalent for `hyd: 49.5` is established. |
+| Eggs and butter | 40%, 40% | Code reference 45% each. Philippe and Teachers both use 60% eggs and 50% butter. Alléno uses four unweighed eggs and 48.9% butter. |
+| Sugar, salt, yeast | 15%, 2.2%, dose absent | Philippe 12%, 2%, 4% fresh yeast. Alléno 13.7%, 2.53%, 4.05% baker’s yeast. Teachers 10%, 2%, 4.5% yeast. |
+| Mixing and dough temperature | All ingredients chilled, salt late, ~15 min before butter, butter in pieces, 24 °C | Keep the strong flour, developed dough and late tempered butter. Teachers corroborate cold eggs and 24 °C within 23–25 °C. Philippe uses tempered eggs, and all three incorporate salt before dough development. Teachers’ 15 min includes the butter stage. |
+| Bulk and cold handling | Zero folds, flattened wrapped ball, shape straight from fridge | Philippe supports wrapping a degassed ball and shaping cold. Alléno and Teachers support degassing before an overnight chill, with 12 h shared. Teachers chill the dough spread shallow on a tray. |
+| Mould and shaping | 500 g in 25 × 11 cm, about five 100 g balls | Equal balls in a rectangular mould are supported. Code gives four or six. Philippe gives seven × 50 g in a 22 cm loaf. Alléno gives eight in pairs. The app’s load and ball weight lack a match. |
+| Final proof | 3–5 h, `outHours` 5 h, balls above rim | Philippe 2 h at 28 °C, Teachers 1–1½ h at 27 °C, Alléno 45–90 min until doubled. Alléno and Teachers overlap at 60–90 min in their respective workflows. The above-rim cue lacks corroboration. |
+| Bake and finish | Egg with milk, 180 °C static, 15–20 min, `bakeMin` 18, foil if needed, hollow base, immediate unmould | Egg wash and a golden finish are supported. Philippe gives 25–30 min at 180 °C fan for 350 g and cools in wood. Alléno gives 45 min at 180 °C for his loaf. Teachers support unmoulding onto a rack. Milk in the wash, foil, hollow-base test, 20 min preheat and `split` 0.3 lack corroboration. One loaf is a batch setting. |
+
+**Verdict — Change to a documented Nanterre formula.** Philippe and Teachers agree on **60% eggs, 50% butter and 2% salt**. Philippe and Alléno agree on **zero liquid milk** in the dough and approximately **4% baker’s yeast**. Degas before chilling, shape cold and specify proof temperature alongside time. Remove the **18 min** default for a 500 g loaf. **Not enough authoritative sources** for a shared replacement bake time at that weight. Philippe’s 25–30 min at 180 °C fan is a complete reference for **his 350 g loaf**, with one source for that exact bake. Replace the three existing Giorilli/Corman Italia citations with the French references below.
+
+## 3. Pan carré · Pain de mie
+
+**Origin and reference.** This audit uses the French professional *pain de mie* requested in the brief. Lanio, Marie and Mitaillé trace its historical ancestry to England. The French bakery teachers’ technical sheet and the French professional formulas below document the mould-baked version. [Lanio, Marie and Mitaillé, *Le Grand Livre de la Boulangerie*]((book: Lanio, Marie, Mitaillé, Le Grand Livre de la Boulangerie)), [Association Nationale des Professeurs de Boulangerie](https://technomitron.aainb.com/recettes-2/pains-speciaux/pain-de-mie/)
+
+### Sources
+
+- **Teachers.** 1,000 g T55, 550 g water, 60 g milk powder, 100 g butter, 40 g sugar, 18 g salt and 40 g yeast. Bulk 45 min, preshape round, rest 15 min, favour twisted or divided shaping. Specify 500 g for their square moulds and give 250 g/L average, 280 g/L maximum. Proof 75 min and load at four-fifths full. Bake about 30 min from 230 °C with falling heat, then rack-cool. [Association Nationale des Professeurs de Boulangerie, Pain de Mie](https://technomitron.aainb.com/recettes-2/pains-speciaux/pain-de-mie/)
+- **Atelier.** 1,000 g gruau T45, 30 cl water, 34 cl milk, 60 g butter, 60 g sugar, 18 g salt and 30 g baker’s yeast. Dough 23 °C. Bulk 15 min, bench rest listed at 50 min, proof about 90 min. For 740 g in a 1.5 L mould, bake 25–30 min at 190 °C on the deck without steam. [L’atelier des Chefs, Recette de base de pain de mie](https://www.atelierdeschefs.fr/recettes/32459/recette-de-base-de-pain-de-mie/)
+- **Grand Livre.** 1,000 g total T55, including 160 g scalded with 320 g water, plus 290 g milk, 50 g butter, 110 g sugar, 20 g salt and 35 g yeast. Dough 23 °C. Bulk 15 min, bench rest 45 min, degas and fold, flatten into rectangles and roll. Put two 175 g rolls in each greased 18 × 8 × 8 cm mould. Proof 105 min, bake about 25 min at 185 °C on the deck and rack-cool. [Jean-Marie Lanio, Thomas Marie and Patrice Mitaillé, *Le Grand Livre de la Boulangerie*, Pain de mie]((book: Lanio, Marie, Mitaillé, Le Grand Livre de la Boulangerie))
+- **Philippe.** 500 g flour, 10 cl water, 20 cl milk, 50 g butter, 20 g sugar, 10 g salt and 20 g fresh yeast. Bulk 30 min at 30 °C. Put a seam-down log in a greased 27 × 10 cm lidded mould. Proof 30–45 min at 28 °C to just below the lid. Preheat fan oven to 220 °C, reduce to 180 °C at loading and bake about 45 min. Unmould hot onto a rack. The published yield is one 800 g loaf. [Chef Philippe, Pain de mie](https://www.meilleurduchef.com/fr/recette/pain-mie.html)
+
+| Item | La Madia | Comparison |
+|---|---|---|
+| Hydration and milk | 62%, 30% milk | Grand Livre has 32% added water plus 29% milk, or 61% combined ingredient mass, with a flour scald. Atelier gives 30 cl water plus 34 cl milk per kg. Philippe gives 10 cl plus 20 cl per 500 g. Teachers use 55% water plus 6% milk powder. Two-source agreement on 62% depends on the engine convention and is unverified. |
+| Salt, sugar, fat, yeast | 1.8%, 4%, 6% butter, 0% oil, dose absent | Teachers and Atelier agree on 1.8% salt. Teachers and Philippe agree on 4% sugar. Atelier alone matches 6% butter. Grand Livre uses 5%, Teachers and Philippe 10%. All four omit oil. Yeast ranges from 3% to 4% across these formulas. |
+| Weight and dough temperature | 700 g open / 900 g lidded, 30 × 11 cm, 25 °C | Atelier gives 740 g in 1.5 L. Teachers specify dough by mould volume. Philippe’s 800 g is listed as loaf yield. The app gives no height or volume, so neither loading can be matched. Atelier and Grand Livre agree on 23 °C. |
+| Shaping and proof | Tight rectangle roll, seam down, greased mould; 90 min to 1 cm below rim | Grand Livre rolls rectangles and Philippe confirms seam-down moulding. Atelier matches 90 min, Teachers use 75 min and Grand Livre 105 min. For a lid, Philippe uses just below lid contact and Teachers use four-fifths full. The exact 1 cm cue has no match. |
+| Bake and finish | 180–190 °C static, middle rack, 30–35 min with or without lid, 94–96 °C core, hot unmould | Atelier gives 190 °C for 25–30 min at a similar load. Grand Livre gives 185 °C for 25 min at a smaller load. Philippe gives 180 °C fan for 45 min under a lid after a 220 °C preheat. Hot unmoulding and rack cooling are supported. The core temperature lacks corroboration. |
+| Other settings | 30 min preheat, `outHours` 2 h, `split` 0.55, W 260–320, one mould | No matching preheat duration, ambient total, split or W range. One mould is a batch setting. |
+
+**Verdict — OK** for 1.8% salt, 4% sugar, zero oil, seam-down moulding and rack cooling. **Change 25 °C to 23 °C** if using Atelier or Grand Livre as the process reference. Give the open and lidded loaves separate bake instructions. The deck references agree around **185–190 °C for 25–30 min** at their stated loads. Philippe provides **one** lidded reference at **180 °C fan for about 45 min**. There is **not enough authoritative evidence** to assign a shared bake to the app’s 700 g and 900 g loads or to confirm its 94–96 °C core target.
+
+## Replacement `sources` entries
+
+```json
+{
+  "baguette": [
+    {"title":"Repubblica francese, decreto 93-1074 art. 2 sul pane di tradizione francese","url":"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006933917/2024-10-22","short":"Décret pain"},
+    {"title":"Ministero francese dell’Agricoltura, Label Rouge LA 22/01, 5 tagli e 17–23 min a 250–280 °C","url":"https://info.agriculture.gouv.fr/boagri/document_administratif-7d8a96e1-4dfb-4d6a-8ef6-ae0f4abb9fe8/telechargement#page=19","short":"Label Rouge"},
+    {"title":"Ville de Paris, Grand Prix 2026, baguette cotta da 50–55 cm e 250–270 g","url":"https://pressev2.paris.fr/agenda/grand-prix-de-la-meilleure-baguette-de-la-ville-de-paris-2026","short":"Grand Prix di Parigi"},
+    {"title":"Moulins Dumée, baguette con lievito madre liquido, 350 g, impasto a 23–24 °C e due pieghe","url":"https://moulins-dumee.com/wp-content/uploads/2025/04/TRADITION-LEVAIN.pdf#page=1","short":"Moulins Dumée"},
+    {"title":"Alain Fernandez, Puratos France, baguette Tradition Alcina da 350 g, sale 1,8% e 5 tagli","url":"https://www.puratos.fr/content/dam/france/documents/recipes/Tradition%20Alcina.pdf#page=1","short":"Alain Fernandez"},
+    {"title":"Grands Moulins de Paris, Copaline Tradition T65, sale 1,8% e cottura con vapore per 20–23 min","url":"https://www.grandsmoulinsdeparis.com/media/fiche_technique/46041.pdf#page=2","short":"Grands Moulins de Paris"}
+  ],
+  "panbrioche": [
+    {"title":"CNBPF e INBP, codice della viennoiserie artigianale, riferimento del 45% per uova e burro e formatura Nanterre in 4 o 6 palline","url":"https://www.boulangerie.org/wp-content/uploads/2017/10/code-usages.pdf#page=10","short":"CNBPF e INBP"},
+    {"title":"Chef Philippe, brioche Nanterre con 60% di uova e 50% di burro, 350 g a 180 °C ventilato per 25–30 min","url":"https://www.meilleurduchef.com/fr/recette/brioche-nanterre.html","short":"Chef Philippe"},
+    {"title":"Yannick Alléno, brioche Nanterre, 12 ore in frigo, 8 palline e 45 min a 180 °C","url":"https://histoire-nanterre.org/wp-content/uploads/2016/03/Brioche_de_Nanterre_le_Parisien_2mars2016.pdf#page=1","short":"Yannick Alléno"},
+    {"title":"Associazione francese dei professori di panificazione, pasta brioche, impasto a 23–25 °C e riposo di 12–16 ore a 4 °C","url":"https://technomitron.aainb.com/recettes-2/viennoiserie/pate-a-brioche/","short":"Technomitron"}
+  ],
+  "pancarre": [
+    {"title":"Associazione francese dei professori di panificazione, pain de mie con sale 1,8%, zucchero 4% e carico medio di 250 g per litro di stampo","url":"https://technomitron.aainb.com/recettes-2/pains-speciaux/pain-de-mie/","short":"Technomitron"},
+    {"title":"L’atelier des Chefs, pain de mie da 740 g, impasto a 23 °C e cottura a 190 °C per 25–30 min","url":"https://www.atelierdeschefs.fr/recettes/32459/recette-de-base-de-pain-de-mie/","short":"L’atelier des Chefs"},
+    {"title":"Jean-Marie Lanio, Thomas Marie e Patrice Mitaillé, pain de mie con due rotoli da 175 g e 25 min a 185 °C","url":"(book: Lanio, Marie, Mitaillé, Le Grand Livre de la Boulangerie)","short":"Le Grand Livre de la Boulangerie"},
+    {"title":"Chef Philippe, pain de mie con coperchio, forno ventilato da 220 a 180 °C e cottura di circa 45 min","url":"https://www.meilleurduchef.com/fr/recette/pain-mie.html","short":"Chef Philippe"}
+  ]
+}
+```

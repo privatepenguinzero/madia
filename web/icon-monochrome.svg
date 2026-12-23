@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Android themed icon: alpha only (the system picks the colour). Source for icon-monochrome-512.png. -->
+<g transform="translate(256 272) scale(.66) translate(-256 -272)" fill="#fff">
+  <path d="M110 244c10-68 72-108 146-108s136 40 146 108z"/>
+  <rect x="52" y="256" width="408" height="18" rx="9"/>
+  <path d="M62 284h388l-34 102q-3 10-14 10H110q-11 0-14-10z"/>
+</g>
+</svg>

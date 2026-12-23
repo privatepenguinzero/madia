@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Android maskable icon: full-bleed background, logo kept inside the central safe circle. Source for icon-maskable-512.png. -->
+<defs>
+  <radialGradient id="dough" cx=".42" cy=".3" r=".9"><stop offset="0" stop-color="#FBF2E2"/><stop offset=".7" stop-color="#F0DDB9"/><stop offset="1" stop-color="#DDBD8A"/></radialGradient>
+  <linearGradient id="trough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8993F"/><stop offset="1" stop-color="#B4762A"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBA6C"/><stop offset="1" stop-color="#D59A45"/></linearGradient>
+  <filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="blur6" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+  <clipPath id="tile"><rect width="512" height="512" rx="114"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36291F"/><stop offset="1" stop-color="#231A14"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#E8B868" stop-opacity=".12"/><stop offset="1" stop-color="#E8B868" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+<g transform="translate(256 272) scale(.8) translate(-256 -272)">
+  <ellipse cx="256" cy="400" rx="168" ry="16" fill="#000" opacity="0.35" filter="url(#soft)"/>
+  <path d="M104 272c8-78 74-124 152-124s144 46 152 124z" fill="url(#dough)"/>
+  <ellipse cx="204" cy="198" rx="50" ry="15" transform="rotate(-18 204 198)" fill="#fff" opacity=".32" filter="url(#blur6)"/>
+  <path d="M58 262h396l-38 124q-3 10-14 10H110q-11 0-14-10z" fill="url(#trough)"/>
+  <rect x="52" y="253" width="408" height="18" rx="9" fill="url(#rim)"/>
+  <rect x="66" y="256" width="380" height="3" rx="1.5" fill="#fff" opacity=".3"/>
+</g>
+</svg>

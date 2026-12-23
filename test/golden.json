@@ -1,0 +1,252 @@
+{
+ "teglia own 500 g": {
+  "tDough": 24,
+  "water": 27,
+  "doses": [
+   "main: flour 275.68, water 206.76, salt 6.34, oil 6.89, yeast 4.33"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "fold +40′",
+   "fold +60′",
+   "fold +80′",
+   "shape +100′",
+   "proof +115′",
+   "preheat +225′",
+   "bake +270′"
+  ]
+ },
+ "teglia own dry": {
+  "tDough": 24,
+  "water": 27,
+  "doses": [
+   "main: flour 332.74, water 249.55, salt 7.65, oil 8.32, yeast 1.74"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "fold +40′",
+   "fold +60′",
+   "fold +80′",
+   "shape +100′",
+   "proof +115′",
+   "preheat +225′",
+   "bake +270′"
+  ]
+ },
+ "pizza 8 h": {
+  "tDough": 24,
+  "water": 21,
+  "doses": [
+   "main: flour 589.5, water 383.17, salt 14.74, oil 8.84, yeast 3.75"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "shape +200′",
+   "proof +215′",
+   "preheat +420′",
+   "bake +480′"
+  ]
+ },
+ "pizza 24 h fridge": {
+  "tDough": 24,
+  "water": 21,
+  "doses": [
+   "main: flour 590.66, water 383.93, salt 14.77, oil 8.86, yeast 1.79"
+  ],
+  "steps": [
+   "mix +0′",
+   "rest +20′",
+   "shape +80′",
+   "fridge +95′",
+   "out +1260′",
+   "preheat +1380′",
+   "bake +1440′"
+  ]
+ },
+ "napoletana 10 h": {
+  "tDough": 23,
+  "water": 16,
+  "doses": [
+   "main: flour 605.38, water 375.34, salt 16.95, yeast 2.33"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "shape +190′",
+   "proof +205′",
+   "preheat +540′",
+   "bake +600′"
+  ]
+ },
+ "napoletana 24 h madre": {
+  "tDough": 23,
+  "water": 19.66,
+  "doses": [
+   "refresh: madre 33, flour 33, water 16.5",
+   "main: madre 30.34, flour 586.57, water 366.1, salt 16.99"
+  ],
+  "steps": [
+   "refresh +-240′",
+   "mix +0′",
+   "bulk +20′",
+   "shape +440′",
+   "proof +455′",
+   "preheat +1380′",
+   "bake +1440′"
+  ]
+ },
+ "contemporanea biga": {
+  "tDough": 24,
+  "water": 22.78,
+  "doses": [
+   "pref: flour 319.68, water 140.66, yeast 3.4",
+   "final: pref 463.74, flour 319.68, water 319.68, salt 15.98, yeast 0.91"
+  ],
+  "steps": [
+   "biga +0′",
+   "mixFinal +1035′",
+   "bulk +1055′",
+   "shape +1165′",
+   "proof +1180′",
+   "preheat +1380′",
+   "bake +1440′"
+  ]
+ },
+ "pala poolish": {
+  "tDough": 23,
+  "water": 18.46,
+  "doses": [
+   "pref: flour 145.26, water 145.26, yeast 0.15",
+   "final: pref 290.67, flour 338.94, water 242.1, salt 11.62, oil 14.53, yeast 2.13"
+  ],
+  "steps": [
+   "poolish +0′",
+   "mixFinal +1035′",
+   "bulk +1055′",
+   "shape +1240′",
+   "proof +1255′",
+   "preheat +1380′",
+   "bake +1440′"
+  ]
+ },
+ "focaccia 6 h": {
+  "tDough": 24,
+  "water": 17,
+  "doses": [
+   "main: flour 449.68, water 314.78, salt 8.99, oil 22.48, yeast 4.07",
+   "brine: add 61.52, add 61.52, add 6.16"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "shape +280′",
+   "proof +295′",
+   "preheat +320′",
+   "bake +360′"
+  ]
+ },
+ "baguette poolish": {
+  "tDough": 25,
+  "water": 25.54,
+  "doses": [
+   "pref: flour 184.43, water 184.43, yeast 0.19",
+   "final: pref 369.06, flour 430.34, water 233.61, salt 11.07, yeast 5.92"
+  ],
+  "steps": [
+   "poolish +0′",
+   "mixFinal +960′",
+   "bulk +980′",
+   "fold +1025′",
+   "shape +1100′",
+   "proof +1120′",
+   "preheat +1155′",
+   "bake +1200′"
+  ]
+ },
+ "pane licoli": {
+  "tDough": 24,
+  "water": 20.61,
+  "doses": [
+   "refresh: madre 29, flour 29, water 29",
+   "main: madre 35.29, flour 511.76, water 342.35, salt 10.59"
+  ],
+  "steps": [
+   "refresh +-240′",
+   "mix +0′",
+   "bulk +20′",
+   "shape +1195′",
+   "proof +1210′",
+   "preheat +1755′",
+   "bake +1800′"
+  ]
+ },
+ "panbrioche 12 h": {
+  "tDough": 24,
+  "water": 21,
+  "doses": [
+   "main: flour 288.25, salt 5.77, add 115.3, add 25.94, add 5.77, add 57.65, yeast 1.32"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "shape +155′",
+   "proof +170′",
+   "preheat +700′",
+   "bake +720′"
+  ]
+ },
+ "grissini 4 h": {
+  "tDough": 25,
+  "water": 22,
+  "doses": [
+   "main: flour 366.83, water 201.76, salt 7.34, oil 22.01, yeast 2.06"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "shape +175′",
+   "proof +190′",
+   "preheat +220′",
+   "bake +240′"
+  ]
+ },
+ "cold kitchen": {
+  "tDough": 24,
+  "water": 33,
+  "doses": [
+   "main: flour 396.94, water 297.7, salt 9.13, oil 9.92, yeast 6.3"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "fold +40′",
+   "fold +60′",
+   "fold +80′",
+   "shape +125′",
+   "proof +140′",
+   "preheat +315′",
+   "bake +360′"
+  ]
+ },
+ "hot kitchen": {
+  "tDough": 27.7,
+  "water": 4.1,
+  "doses": [
+   "main: flour 400.01, water 300.01, salt 9.2, oil 10, yeast 0.78"
+  ],
+  "steps": [
+   "mix +0′",
+   "bulk +20′",
+   "fold +40′",
+   "fold +60′",
+   "fold +80′",
+   "shape +165′",
+   "proof +180′",
+   "preheat +435′",
+   "bake +480′"
+  ]
+ }
+}

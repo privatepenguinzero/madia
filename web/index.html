@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Madia · impasti all'ora giusta</title>
+<meta name="theme-color" content="#F4EEE3">
+<script>/* Saved theme before the first paint (theme.js takes over once the app starts). */
+try{var d=document.documentElement,t=localStorage.getItem('madia.theme'),o=localStorage.getItem('madia.oled')==='1';if(t==='oled'){t='dark';o=true;}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(o&&(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)))d.setAttribute('data-oled','');}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<style>/* first paint before style.css: page colour by theme, no light flash in dark mode */
+html{background:#F4EEE3}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#18130F}}html[data-theme="dark"]{background:#18130F}html[data-oled]{background:#000}</style>
+<script>/* Launch animation: only when opened from the Home Screen, once per session, never with reduced motion (?intro forces it for testing). */
+(function(){try{var s=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,r=matchMedia('(prefers-reduced-motion: reduce)').matches,f=/[?&]intro\b/.test(location.search);
+if(f||(s&&!r&&!sessionStorage.getItem('madia.intro'))){document.documentElement.classList.add('intro');sessionStorage.setItem('madia.intro','1');}}catch(e){}})();</script>
+<style>#intro{display:none}
+html.intro #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:1000;background:#0B0806;animation:introOut .35s ease-in 1s forwards}
+html.intro[data-oled] #intro{background:#000}
+#intro svg{width:150px;height:auto;opacity:0;transform:translateY(6px);animation:introIn .3s ease-out .05s forwards}
+#intro .rise{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.9,.62);animation:introRise .75s cubic-bezier(.22,.9,.25,1.12) .2s forwards}
+@keyframes introIn{to{opacity:1;transform:none}}
+@keyframes introRise{to{transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="La Madia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 136 432 284" aria-hidden="true">
+<defs>
+  <radialGradient id="in-dough" cx=".42" cy=".3" r=".9"><stop offset="0" stop-color="#FBF2E2"/><stop offset=".7" stop-color="#F0DDB9"/><stop offset="1" stop-color="#DDBD8A"/></radialGradient>
+  <linearGradient id="in-trough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8993F"/><stop offset="1" stop-color="#B4762A"/></linearGradient>
+  <linearGradient id="in-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBA6C"/><stop offset="1" stop-color="#D59A45"/></linearGradient>
+  <filter id="in-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="in-blur6" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <ellipse cx="256" cy="400" rx="168" ry="16" fill="#000" opacity="0.35" filter="url(#in-soft)"/>
+  <g class="rise"><path d="M104 272c8-78 74-124 152-124s144 46 152 124z" fill="url(#in-dough)"/>
+  <ellipse cx="204" cy="198" rx="50" ry="15" transform="rotate(-18 204 198)" fill="#fff" opacity=".32" filter="url(#in-blur6)"/></g>
+  <path d="M58 262h396l-38 124q-3 10-14 10H110q-11 0-14-10z" fill="url(#in-trough)"/>
+  <rect x="52" y="253" width="408" height="18" rx="9" fill="url(#in-rim)"/>
+  <rect x="66" y="256" width="380" height="3" rx="1.5" fill="#fff" opacity=".3"/>
+</svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-qty" viewBox="0 0 24 24"><path d="M5 6.5h14"/><path d="M12 6.5v2.5"/><rect x="4" y="9" width="16" height="11" rx="3"/><circle cx="12" cy="14.5" r="3"/><path d="M12 14.5l1.6-1.6"/></symbol>
+    <symbol id="i-yeast" viewBox="0 0 24 24"><path d="M3.5 14h17l-1.5 5.3a2 2 0 0 1-1.9 1.5H6.9A2 2 0 0 1 5 19.3z"/><path d="M5.5 14c0-4 2.9-6.8 6.5-6.8s6.5 2.8 6.5 6.8"/><path d="M12 5.2V1.8M10 3.6l2-1.8 2 1.8"/></symbol>
+    <symbol id="i-cold" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M6 9.5h12M9 5.3v2M9 12.3v3.4"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+    <symbol id="i-oven" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M3 8h18"/><rect x="7" y="11" width="10" height="6.5" rx="1.2"/><path d="M6.5 5.8h.01M10 5.8h.01M17.5 5.8h-3"/></symbol>
+    <symbol id="i-flour" viewBox="0 0 24 24"><path d="M12 21V8M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5zm0 5c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z"/></symbol>
+    <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M4 20.5h16"/><path d="M6.5 20.5V17h11v3.5"/><path d="M6 4h8.5A3.5 3.5 0 0 1 18 7.5V10H9"/><path d="M8 4v13"/><path d="M10 12.5h6.5l-1 3.2h-4.5z"/></symbol>
+    <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M4 11h16l-1.6 7.2a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6z"/><path d="M12 2.5V6c0 1.6 3 1.8 3 3.6S12 11.6 12 13.4s3 2 3 3.6"/></symbol>
+    <symbol id="i-knead" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V13M17 10a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L4.2 15a1.6 1.6 0 0 1 2.6-1.8L8 15"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4.5H9"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M4.5 16v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></symbol>
+    <symbol id="t-dough" viewBox="0 0 32 32"><path d="M4.5 16h23l-2.6 10a2.5 2.5 0 0 1-2.4 1.9h-13a2.5 2.5 0 0 1-2.4-1.9z"/><path d="M7.5 16c0-4.7 3.8-8.3 8.5-8.3s8.5 3.6 8.5 8.3"/><path d="M7.4 21h17.2"/><g class="f"><circle cx="13" cy="12.3" r="1.1"/><circle cx="18.6" cy="11.2" r="1.1"/><circle cx="16.6" cy="14.2" r=".8"/></g></symbol>
+    <symbol id="t-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="9" stroke-dasharray="1 3.71"/><path d="M16 9.5V16l4.2 2.8"/><circle class="f" cx="16" cy="16" r="1.4"/></symbol>
+    <symbol id="t-book" viewBox="0 0 32 32"><rect x="7.5" y="4" width="19" height="24" rx="2.5"/><path d="M11.5 4v24"/><path d="M15.5 10.5h7M15.5 15h7M15.5 19.5h4.5"/><path d="M5 9h4.5M5 16h4.5M5 23h4.5"/></symbol>
+    <symbol id="t-jar" viewBox="0 0 32 32"><path d="M10 4.5h12"/><path d="M11.5 4.5V8C8.8 9.4 7.5 11.6 7.5 14.4V25a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3V14.4c0-2.8-1.3-5-4-6.4V4.5"/><path d="M7.5 15.5h17" stroke-dasharray="2.2 2.2"/><g class="f"><circle cx="13" cy="20.5" r="1.3"/><circle cx="19.2" cy="19" r="1.6"/><circle cx="17.6" cy="24" r="1.1"/><circle cx="12.4" cy="25.2" r=".8"/></g></symbol>
+    <symbol id="t-sack" viewBox="0 0 32 32"><path d="M11 4.5h10l-1.6 4c4.1 2.3 6.6 6.3 6.6 11a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5c0-4.7 2.5-8.7 6.6-11z"/><path d="M12.6 8.5h6.8"/><path d="M16 22v-9.5"/><path d="M16 16.4c-1.7-.2-2.9-1.4-3.1-3.1 1.7.2 2.9 1.4 3.1 3.1zM16 16.4c1.7-.2 2.9-1.4 3.1-3.1-1.7.2-2.9 1.4-3.1 3.1zM16 20c-1.7-.2-2.9-1.4-3.1-3.1 1.7.2 2.9 1.4 3.1 3.1zM16 20c1.7-.2 2.9-1.4 3.1-3.1-1.7.2-2.9 1.4-3.1 3.1z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11c0-4 3.6-7 8-7s8 3 8 7v8H4z"/><path d="M4 15h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 3h4M18.5 7l1.3-1.3"/></symbol>
+    <symbol id="i-checks" viewBox="0 0 24 24"><path d="M2.5 12.5l4 4 8-9M11.5 16l.5.5 9.5-9.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/><circle cx="6" cy="16.5" r=".6"/></symbol>
+    <symbol id="i-sack" viewBox="0 0 24 24"><path d="M8 4h8l-1 3c3 2 5 5 5 9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4c0-4 2-7 5-9z"/></symbol>
+  </defs>
+</svg>
+
+<header class="brand">
+  <button type="button" class="brand-home" id="homeBtn" aria-label="La Madia, torna all'inizio"><img src="mark.svg" alt="" class="brand-mark">
+  <span><span class="wordmark">la madia</span><span class="tagline">impasti all'ora giusta</span></span></button>
+  <button type="button" class="menu-btn bell-btn" id="bellBtn" aria-label="Notifiche"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-n" hidden></span></button>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+
+<main>
+  <div id="viewImpasto" role="tabpanel" aria-labelledby="tabDosi">
+    <div id="runCard" hidden></div>
+    <div class="cats tabs-u" id="catBar" role="tablist" aria-label="Categoria"></div>
+    <div class="strip" id="prodStrip" role="radiogroup" aria-label="Cosa prepari"></div>
+    <section class="hero-b" id="hero" aria-labelledby="heroTitle">
+      <div class="recipe-overview">
+        <h2 class="hero-t" id="heroTitle"></h2>
+        <svg class="hero-dough" id="heroDough" viewBox="40 136 432 284" aria-hidden="true" style="--s:0.62">
+          <defs><radialGradient id="hd-dough" cx=".42" cy=".3" r=".9"><stop offset="0" stop-color="#FBF2E2"/><stop offset=".7" stop-color="#F0DDB9"/><stop offset="1" stop-color="#CFA86C"/></radialGradient>
+          <linearGradient id="hd-trough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8993F"/><stop offset="1" stop-color="#B4762A"/></linearGradient>
+          <linearGradient id="hd-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBA6C"/><stop offset="1" stop-color="#D59A45"/></linearGradient></defs>
+          <g class="rise"><path d="M104 272c8-78 74-124 152-124s144 46 152 124z" fill="url(#hd-dough)"/><path d="M104 272c8-78 74-124 152-124s144 46 152 124" fill="none" stroke="#B98A4E" stroke-opacity=".55" stroke-width="5"/>
+          <ellipse cx="204" cy="198" rx="50" ry="15" transform="rotate(-18 204 198)" fill="#fff" opacity=".28"/></g>
+          <path d="M58 262h396l-38 124q-3 10-14 10H110q-11 0-14-10z" fill="url(#hd-trough)"/>
+          <rect x="52" y="253" width="408" height="18" rx="9" fill="url(#hd-rim)"/><rect x="66" y="256" width="380" height="3" rx="1.5" fill="#fff" opacity=".3"/>
+        </svg>
+        <div class="needs" id="needs" hidden></div>
+        <div class="actbar" id="planSummary" hidden></div>
+      </div>
+      <button type="button" class="when-card" data-sheet="when" aria-label="Cambia orari">
+        <div class="when-row">
+          <div class="when-end"><span class="eyebrow" data-info="when"><span id="cStartLbl">Inizio</span></span><b id="cStart"></b><small id="cStartDay"></small></div>
+          <div class="when-mid"><span class="pill-dur" id="span"></span></div>
+          <div class="when-end right"><span class="eyebrow">Infornata</span><b id="cBake"></b><small id="cBakeDay"></small></div>
+        </div>
+        <div class="curve" id="curve" aria-hidden="true"></div>
+        <div class="curve-legend" id="curveLegend"></div>
+      </button>
+    </section>
+    <p class="pdesc" id="pDesc" aria-live="polite"></p>
+    <p class="psrc" id="pSrc" hidden></p>
+    <div class="seg2 mini pvar" id="pVar" role="radiogroup" aria-label="Variante" hidden></div>
+
+    <div class="blank-card" id="blankCard"><svg aria-hidden="true"><use href="#i-qty"/></svg><b>Nessuna ricetta ancora</b><span>Scegli una categoria e uno stile qui sopra: dosi, orari e consigli compaiono qui. Oppure usa «Imposta la ricetta».</span></div>
+    <div class="imp-cols"><div class="imp-left">
+
+    <details class="acc" id="setAcc"><summary><span class="acc-t">Le tue scelte</span><span class="acc-v" id="setSum"></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+    <div class="settings" role="list">
+      <button type="button" class="srow" data-sheet="what"><svg><use href="#i-qty"/></svg><span class="sl">Quantità</span><span class="sv" id="cWhat"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="leaven"><svg><use href="#i-yeast"/></svg><span class="sl">Lievitazione</span><span class="sv" id="cLeaven"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="when" id="cFridgeWrap"><svg><use href="#i-cold"/></svg><span class="sl">Frigo</span><span class="sv" id="cFridge"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="temp"><svg><use href="#i-temp"/></svg><span class="sl">Temperatura ambiente</span><span class="sv" id="cTemp"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="oven"><svg><use href="#i-oven"/></svg><span class="sl">Forno</span><span class="sv" id="cOven"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="flour"><svg><use href="#i-flour"/></svg><span class="sl">Farina</span><span class="sv" id="cFlour"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="recipe"><svg><use href="#i-drop"/></svg><span class="sl">Idratazione</span><span class="sv" id="recipeSum"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="work"><svg><use href="#i-knead"/></svg><span class="sl">Lavorazione</span><span class="sv" id="workSum"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-sheet="add"><svg><use href="#i-leaf"/></svg><span class="sl">Malto, aromi, semi</span><span class="sv" id="addSum"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+    </div>
+    <button type="button" class="reset-all" id="resetAll"><svg><use href="#i-reset"/></svg>Azzera tutte le scelte</button>
+    </details>
+
+    </div><div class="imp-right">
+    <div id="alerts"></div>
+    <details class="acc" id="dosiAcc"><summary><span class="acc-t">Tutte le dosi</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+    <section id="panelDosi" tabindex="-1" aria-label="La ricetta"></section>
+    </details>
+    </div></div>
+  </div>
+  <section id="panelMarcia" role="tabpanel" aria-labelledby="tabMarcia" hidden tabindex="-1" aria-label="Tabella di marcia"></section>
+  <section id="panelDiario" role="tabpanel" aria-labelledby="tabDiario" hidden aria-label="Diario"></section>
+  <div id="viewDispensa" role="tabpanel" aria-labelledby="tabDispensa" hidden>
+    <h2 class="tab-title">Dispensa</h2>
+    <div class="tabs-u pantry-switch" id="pantrySwitch" role="tablist" aria-label="Dispensa">
+      <button type="button" role="tab" data-v="madre" aria-controls="panelMadre">Lievito madre</button>
+      <button type="button" role="tab" data-v="farine" aria-controls="panelFarine">Farine</button>
+    </div>
+    <section id="panelMadre" role="tabpanel" hidden aria-label="Lievito madre"></section>
+    <section id="panelFarine" role="tabpanel" hidden aria-label="Farine"></section>
+  </div>
+
+  <footer class="foot">
+    <p>Le dosi sono una stima: farine, lieviti e cucine cambiano. Fidati dei segnali dell'impasto più che dell'orologio.</p>
+    <button type="button" class="link" data-sheet="how">Come calcola</button> · <button type="button" class="link" data-sheet="about">Perché «La Madia»</button>
+    <p class="foot-legal"><a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a></p>
+  </footer>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Sezioni">
+  <button type="button" role="tab" id="tabDosi" aria-controls="viewImpasto"><svg viewBox="0 0 32 32"><use href="#t-dough"/></svg>Impasto</button>
+  <button type="button" role="tab" id="tabMarcia" aria-controls="panelMarcia"><svg viewBox="0 0 32 32"><use href="#t-clock"/></svg>Orari</button>
+  <button type="button" role="tab" id="tabDiario" aria-controls="panelDiario"><svg viewBox="0 0 32 32"><use href="#t-book"/></svg>Diario</button>
+  <button type="button" role="tab" id="tabDispensa" aria-controls="viewDispensa"><svg viewBox="0 0 32 32"><use href="#t-jar"/></svg>Dispensa</button>
+</nav>
+
+<dialog class="sheet" id="sheet-what">
+  <div class="sh-head"><h2 data-info="what">Quantità</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <div class="field-row">
+    <span class="lbl" id="qtyLabel">Quanti</span>
+    <div class="stepper"><button type="button" data-step="pieces" data-d="-1" aria-label="Meno">−</button><input type="number" id="pieces" inputmode="numeric" min="1" max="50"><button type="button" data-step="pieces" data-d="1" aria-label="Più">+</button></div>
+  </div>
+  <div id="weightBox" class="field-row">
+    <span class="lbl" id="wLabel">Peso di ognuno</span>
+    <span class="unit"><input type="number" id="pieceW" inputmode="numeric" min="50" step="10">g</span>
+  </div>
+  <div id="trayBox" hidden>
+    <div class="seg2" id="trayShape" role="radiogroup" aria-label="Forma della teglia">
+      <button type="button" data-v="rett">Rettangolare</button><button type="button" data-v="tonda">Tonda</button>
+    </div>
+    <div class="pair" id="rectDims">
+      <label>Lunghezza<span class="unit"><input type="number" id="trayL" inputmode="decimal" min="10" max="80">cm</span></label>
+      <label>Larghezza<span class="unit"><input type="number" id="trayW" inputmode="decimal" min="10" max="80">cm</span></label>
+    </div>
+    <div class="pair" id="roundDims">
+      <label>Diametro<span class="unit"><input type="number" id="trayD" inputmode="decimal" min="10" max="60">cm</span></label>
+    </div>
+    <span class="lbl" data-info="thick">Spessore</span>
+    <div class="seg2" id="thick" role="radiogroup" aria-label="Spessore"></div>
+    <p class="hint" id="trayHint"></p>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-leaven">
+  <div class="sh-head"><h2 data-info="leaven">Come lievita</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <div class="options" id="leavenList" role="radiogroup" aria-label="Lievitazione"></div>
+  <div id="yeastBox" class="opt-sub">
+    <span class="lbl" data-info="yeast">Tipo di lievito</span>
+    <div class="seg2" id="yeastType" role="radiogroup" aria-label="Tipo di lievito">
+      <button type="button" data-v="fresco">Fresco</button><button type="button" data-v="secco">Secco attivo</button><button type="button" data-v="istantaneo">Istantaneo</button>
+    </div>
+  </div>
+  <div id="prefBox" class="opt-sub" hidden>
+    <div class="pair">
+      <label><span data-info="pref"><span id="prefPctLabel">Quota</span></span><span class="unit"><input type="number" id="prefPct" inputmode="numeric" min="10" max="100" step="5">%</span></label>
+      <label><span data-info="tPref"><span id="tPrefLabel">Temperatura</span></span><span class="unit"><input type="number" id="tPref" inputmode="decimal" min="10" max="30" step="0.5">°C</span></label>
+    </div>
+    <p class="hint" id="prefHint"></p>
+  </div>
+  <div id="madreBox" class="opt-sub" hidden>
+    <span class="lbl" data-info="madre">Tipo di lievito madre</span>
+    <div class="seg2" id="madreType" role="radiogroup" aria-label="Tipo di lievito madre">
+      <button type="button" data-v="solido">Solido</button><button type="button" data-v="licoli">Licoli (liquido)</button>
+    </div>
+    <label><span data-info="madreKeep">Da rimettere nel barattolo</span><span class="unit"><input type="number" id="madreKeep" inputmode="numeric" min="0" max="1000" step="10">g</span></label>
+    <p class="hint">La quantità per l'impasto la calcola l'app dai tempi. Il rinfresco (in tabella di marcia 4 ore prima dell'inizio) ne fa abbastanza per l'impasto più questa scorta, che diventa il tuo lievito madre per la prossima volta.</p>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-when">
+  <div class="sh-head"><h2 data-info="when">Quando</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <label>Inizio<input type="datetime-local" id="start"></label>
+  <div class="quick" id="startQuick"><button type="button" id="startNow">Adesso</button></div>
+  <label>Infornata<input type="datetime-local" id="bake"></label>
+  <div class="quick" id="bakeQuick"></div>
+  <div id="fridgeArea">
+    <label class="switch"><input type="checkbox" id="fridge"><span data-info="fridge">Maturazione in frigo</span></label>
+    <p class="hint">Misura il frigo con un termometro: molti frigoriferi di casa stanno a 6-8 °C, non a 4. Più è caldo, meno lievito serve.</p>
+    <div class="pair" id="fridgeBox" hidden>
+      <label>Temperatura frigo<span class="unit"><input type="number" id="tFridge" inputmode="decimal" step="0.5" min="0" max="12">°C</span></label>
+      <label>Fuori frigo prima<span class="unit"><input type="number" id="outHours" inputmode="decimal" step="0.5" min="1" max="8">ore</span></label>
+    </div>
+  </div>
+  <p class="hint" id="fridgeOff" hidden>Con biga e poolish la maturazione lunga la fa il prefermento: niente frigo.</p>
+</dialog>
+
+<dialog class="sheet" id="sheet-temp">
+  <div class="sh-head"><h2 data-info="temp">Temperatura ambiente</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <div class="stepper big"><button type="button" data-step="tRoom" data-d="-0.5" aria-label="Meno">−</button><span class="unit"><input type="number" id="tRoom" inputmode="decimal" step="0.5" min="10" max="35">°C</span><button type="button" data-step="tRoom" data-d="0.5" aria-label="Più">+</button></div>
+  <p class="hint">Dove lieviterà l'impasto. D'inverno spesso 18-20 °C, d'estate 25-28 °C. Nel forno spento con la luce accesa si sta intorno ai 28 °C.</p>
+  <label>Di notte (23-7) scende a<span class="unit"><input type="number" id="tNight" inputmode="decimal" step="0.5" min="5" max="35" placeholder="come di giorno">°C</span></label>
+  <p class="hint">Lascia vuoto se la cucina resta uguale. Se il riscaldamento si spegne di notte, scrivi quanto fa: ne tengo conto per il lievito.</p>
+</dialog>
+
+<dialog class="sheet" id="sheet-oven">
+  <div class="sh-head"><h2 data-info="oven">Dove cuoci</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <div class="options" id="ovenList" role="radiogroup" aria-label="Forno">
+    <button type="button" class="opt" data-v="casa"><b>Forno di casa, statico</b><span>250-280 °C, meglio con pietra o acciaio.</span></button>
+    <button type="button" class="opt" data-v="ventilato"><b>Forno di casa, ventilato</b><span>Cuoce come uno statico più caldo: le temperature vanno abbassate.</span></button>
+    <button type="button" class="opt" data-v="fornetto"><b>Fornetto per pizza</b><span>Elettrico o a gas, 400-500 °C.</span></button>
+    <button type="button" class="opt" data-v="legna"><b>Forno a legna</b><span>430-480 °C per la pizza; a forno calante per pane e teglie.</span></button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-add">
+  <div class="sh-head"><h2 data-info="add">Malto, aromi e semi</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <div id="addBody"></div>
+</dialog>
+
+<dialog class="sheet" id="sheet-flour">
+  <div class="sh-head"><h2 data-info="flour">La tua farina</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <div id="flourPick"></div>
+  <input type="search" id="flourQ" placeholder="Cerca: caputo, pasini verde, 300…" autocomplete="off" enterkeyhint="search" aria-label="Cerca una farina">
+  <div class="flist" id="flourList"></div>
+  <div id="addFlour" hidden>
+    <div class="pair">
+      <label>Nome<input type="text" id="addName"></label>
+      <label>W<span class="unit"><input type="number" id="addW" inputmode="numeric" min="80" max="450" placeholder="es. 300"></span></label>
+    </div>
+    <button type="button" class="btn small-btn" id="addSave">Aggiungi alle mie farine</button>
+  </div>
+  <details class="manual">
+    <summary>Oppure scrivi il W a mano</summary>
+    <div class="pair">
+      <label>W<span class="unit"><input type="number" id="w" inputmode="numeric" step="10" min="80" max="450" placeholder="es. 280"></span></label>
+      <label>…o proteine<span class="unit"><input type="number" id="protein" inputmode="decimal" step="0.5" min="7" max="16" placeholder="es. 12,5">%</span></label>
+    </div>
+    <p class="hint">Il W è sul sacco o sulla scheda tecnica. Se non c'è, le proteine (tabella nutrizionale) danno una stima grossolana.</p>
+  </details>
+</dialog>
+
+<dialog class="sheet" id="sheet-recipe">
+  <div class="sh-head"><h2 data-info="recipe">Idratazione</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <span class="lbl">Ingredienti, in % sulla farina</span>
+  <div class="trio">
+    <label>Acqua<span class="unit"><input type="number" id="hyd" inputmode="decimal" step="1" min="45" max="95">%</span></label>
+    <label>Sale<span class="unit"><input type="number" id="salt" inputmode="decimal" step="0.1" min="0" max="4">%</span></label>
+    <label>Olio<span class="unit"><input type="number" id="oil" inputmode="decimal" step="0.5" min="0" max="12">%</span></label>
+  </div>
+  <button type="button" class="link" id="resetRecipe">Torna ai valori dello stile</button>
+  <button type="button" class="link" id="importRecipe">Importa una ricetta in grammi</button>
+</dialog>
+
+<dialog class="sheet" id="sheet-work">
+  <div class="sh-head"><h2 data-info="work">Lavorazione</h2><button type="button" class="done" autofocus>Fatto</button></div>
+  <label class="switch"><input type="checkbox" id="autolysis"><span>Autolisi (30 minuti di riposo di farina e acqua prima di impastare)</span></label>
+  <p class="hint" id="autoHint">Impasto più estensibile e facile da lavorare. Non si usa con biga e poolish.</p>
+  <span class="lbl" data-info="method">Impasto a</span>
+  <div class="seg2" id="method" role="radiogroup" aria-label="Impasto a">
+    <button type="button" data-v="mano">Mano</button><button type="button" data-v="planetaria">Planetaria</button><button type="button" data-v="spirale">Spirale</button>
+  </div>
+  <label><span data-info="tDough">Temperatura finale dell'impasto</span><span class="unit"><input type="number" id="tDough" inputmode="decimal" step="0.5" min="18" max="30" placeholder="dello stile">°C</span></label>
+  <label><span data-info="tFlour">Temperatura della farina</span><span class="unit"><input type="number" id="tFlour" inputmode="decimal" step="0.5" placeholder="come la cucina">°C</span></label>
+  <span class="lbl" data-info="corr">Correzione personale del lievito <output id="corrOut"></output></span>
+  <input type="range" id="correction" min="-50" max="50" step="5" aria-label="Correzione personale del lievito">
+  <p class="hint">Dopo la prima volta: se l'impasto era pronto troppo presto abbassa, se era indietro alza. Vale per tutte le ricette.</p>
+</dialog>
+
+<dialog class="sheet" id="sheet-about">
+  <div class="sh-head"><h2>Perché «La Madia»</h2><button type="button" class="done">Chiudi</button></div>
+  <div class="prose about" id="aboutBody"></div>
+</dialog>
+
+<dialog class="sheet" id="sheet-how">
+  <div class="sh-head"><h2>Come calcola</h2><button type="button" class="done">Chiudi</button></div>
+  <div class="prose" id="howBody"></div>
+</dialog>
+
+<dialog class="guide" id="guide" aria-label="Guida passo passo"></dialog>
+<dialog class="sheet" id="sheet-run"><div id="runBody"></div></dialog>
+
+<dialog class="dropdown inbox" id="sheet-inbox" aria-label="Notifiche">
+  <div class="in-head"><b>Notifiche</b>
+    <button type="button" class="in-act" id="inRead" title="Segna tutte come lette"><svg aria-hidden="true"><use href="#i-checks"/></svg><span>Segna tutte lette</span></button>
+    <button type="button" class="in-act" id="inClear" title="Svuota la cronologia"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Svuota</span></button>
+  </div>
+  <div class="in-list" id="inboxList"></div>
+</dialog>
+
+<dialog class="dropdown" id="sheet-menu" aria-label="Menu">
+  <button type="button" class="srow" id="langBtn" aria-expanded="false" aria-controls="langList"><svg><use href="#i-globe"/></svg><span class="sl">Lingua</span><span class="sv" id="langVal"></span><svg class="chev dd-caret"><use href="#i-chev"/></svg></button>
+  <div class="dd-langs" id="langList" role="radiogroup" aria-label="Lingua" hidden></div>
+  <button type="button" class="srow" id="backupBtn"><svg><use href="#i-save"/></svg><span class="sl">Backup</span><span class="sv"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+  <button type="button" class="srow" id="installBtn" hidden><svg><use href="#i-home"/></svg><span class="sl">Aggiungi alla schermata Home</span><span class="sv"></span><svg class="chev"><use href="#i-chev"/></svg></button>
+  <div class="dd-sec">
+    <span class="dd-lab"><span class="theme-ico"></span>Aspetto</span>
+    <div class="seg2 mini" id="themeList" role="radiogroup" aria-label="Aspetto"><button type="button" role="radio" data-v="auto">Automatico</button><button type="button" role="radio" data-v="light">Chiaro</button><button type="button" role="radio" data-v="dark">Scuro</button></div>
+    <div class="dd-switch"><button type="button" role="switch" id="oledSwitch" aria-checked="false" aria-describedby="oledHint"><span>Nero OLED</span><i aria-hidden="true"></i></button><small id="oledHint" hidden>Vale solo quando l'aspetto è scuro</small></div>
+  </div>
+  <div class="dd-sec">
+    <span class="dd-lab"><svg class="dd-ico" aria-hidden="true"><use href="#i-temp"/></svg>Temperature</span>
+    <div class="seg2 mini" id="unitList" role="radiogroup" aria-label="Temperature"><button type="button" role="radio" data-v="C">°C</button><button type="button" role="radio" data-v="F">°F</button></div>
+  </div>
+  <div class="dd-sec">
+    <span class="dd-lab"><svg class="dd-ico" aria-hidden="true"><use href="#i-clock"/></svg>Orario</span>
+    <div class="seg2 mini" id="clockList" role="radiogroup" aria-label="Orario"><button type="button" role="radio" data-v="24">24 ore</button><button type="button" role="radio" data-v="12">12 ore (AM/PM)</button></div>
+  </div>
+  <div class="dd-sec">
+    <span class="dd-lab"><svg class="dd-ico" aria-hidden="true"><use href="#i-steps"/></svg>Assistente per impostare la ricetta</span>
+    <div class="seg2 mini" id="wizList" role="radiogroup" aria-label="Assistente per impostare la ricetta"><button type="button" role="radio" data-v="1">Attiva</button><button type="button" role="radio" data-v="0">Spenta</button></div>
+  </div>
+  <div class="dd-foot"><span id="appVersion"></span><span>© <span id="copyYear">2026</span> La Madia · <span>Tutti i diritti riservati</span></span><span><button type="button" class="dd-link" data-sheet="about">Perché «La Madia»</button> · <a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a></span></div>
+</dialog>
+
+<script>setTimeout(function(){var i=document.getElementById("intro");if(i)i.remove();document.documentElement.classList.remove("intro");},1400);</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

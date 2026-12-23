@@ -1,0 +1,83 @@
+// Translations. Italian source strings are the keys; i18n/<code>.json maps each one to its translation.
+//   node scripts/i18n.mjs check   strings in the code missing from a language, unused entries,
+//                                 placeholders ({x}) lost in a translation. Exit code 1 if anything is missing.
+//   node scripts/i18n.mjs build   writes web/src/lang/<code>.js (only the entries that differ from Italian).
+//   node scripts/i18n.mjs prune   removes unused entries from every i18n/<code>.json.
+// A new string: run check, add the listed keys to each i18n/<code>.json with their translation, run build.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = path.join(ROOT, 'web/src'), I18N = path.join(ROOT, 'i18n');
+const LANGS = ['en', 'fr', 'de', 'es'];
+const cmd = process.argv[2] || 'check';
+
+const unq = (x) => x.replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\n/g, '\n');
+const keys = new Set();
+const add = (k) => { k = k.trim(); if (k.length >= 2 && /[A-Za-zÀ-ÿ]{2}/.test(k)) keys.add(k); };
+
+// 1. Code: string literals in the first argument of T(...) / t(...) (ternaries included).
+// Every module under web/src (app/ included; the admin page is Italian only), not the data files, generated languages or vendored code.
+const files = fs.readdirSync(SRC, { recursive: true }).filter((f) => f.endsWith('.js') && !/^(lang|vendor|admin)\//.test(f) && !/(^|\/)(styles-seed|flours-seed|icons|version)\.js$/.test(f));
+for (const f of files) {
+  const src = fs.readFileSync(path.join(SRC, f), 'utf8');
+  for (const m of src.matchAll(/\bT\(/g)) {
+    let j = m.index + m[0].length, depth = 0;
+    const i = j;
+    for (; j < src.length; j++) {
+      const c = src[j];
+      if ('([{'.includes(c)) depth++;
+      else if (')]}'.includes(c)) { if (depth === 0) break; depth--; }
+      else if (c === ',' && depth === 0) break;
+      else if ("'`\"".includes(c)) { const q = c; j++; while (j < src.length && src[j] !== q) { if (src[j] === '\\') j++; j++; } }
+    }
+    for (const lm of src.slice(i, j).matchAll(/'((?:\\.|[^'\\])*)'/g)) add(unq(lm[1]));
+  }
+}
+// 2. Strings the engine translates as it builds labels (some come from variables, not literals).
+const i18n = await import(path.join(SRC, 'i18n.js'));
+i18n.record(add);
+const E = await import(path.join(SRC, 'engine.js'));
+E.setStyles((await import(path.join(SRC, 'styles-seed.js'))).default);
+i18n.record(null);
+// 3. The page: text nodes and placeholder / aria-label / title.
+const html = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
+for (const m of html.matchAll(/\b(?:placeholder|aria-label|title)="([^"]+)"/g)) add(m[1]);
+for (const m of html.matchAll(/>([^<]+)</g)) add(m[1].replace(/\s+/g, ' '));
+
+// Strings handed to a helper that translates them later (wait('Fine riposo'), group('Cronologia')) are
+// not inside T(...): an entry counts as used when its text appears as a string literal anywhere.
+const literals = new Set();
+for (const f of files) {
+  const src = fs.readFileSync(path.join(SRC, f), 'utf8');
+  for (const m of src.matchAll(/'((?:\\.|[^'\\\n])*)'|"((?:\\.|[^"\\\n])*)"/g)) literals.add(unq(m[1] ?? m[2]).trim());
+}
+const used = (k) => keys.has(k) || literals.has(k);
+
+const ph = (s) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join();
+let missingTotal = 0;
+for (const l of LANGS) {
+  const file = path.join(I18N, `${l}.json`);
+  const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const missing = [...keys].filter((k) => !(k in d));
+  const unused = Object.keys(d).filter((k) => !used(k));
+  const bad = Object.entries(d).filter(([k, v]) => ph(k) !== ph(v));
+  if (cmd === 'check') {
+    console.log(`${l}: ${Object.keys(d).length} entries, ${missing.length} missing, ${unused.length} unused, ${bad.length} placeholder mismatches`);
+    for (const k of missing) console.log('  missing: ' + JSON.stringify(k));
+    if (process.env.UNUSED) for (const k of unused) console.log('  unused: ' + JSON.stringify(k));
+    for (const [k, v] of bad) console.log('  placeholders: ' + JSON.stringify(k) + ' → ' + JSON.stringify(v));
+    missingTotal += missing.length + bad.length;
+  } else if (cmd === 'prune') {
+    for (const k of unused) delete d[k];
+    fs.writeFileSync(file, JSON.stringify(d, null, 1) + '\n');
+    console.log(`${l}: removed ${unused.length} unused entries`);
+  } else if (cmd === 'build') {
+    if (bad.length) { console.error(`${l}: placeholder mismatches, fix them first`); process.exit(1); }
+    const out = Object.fromEntries(Object.entries(d).filter(([k, v]) => v !== k));
+    fs.writeFileSync(path.join(SRC, `lang/${l}.js`), `// La Madia — ${l} translation, keyed by the Italian source text. Generated by scripts/i18n.mjs from i18n/${l}.json.\nexport default ${JSON.stringify(out, null, 0)};\n`);
+    console.log(`${l}: ${Object.keys(out).length} entries written`);
+  }
+}
+if (cmd === 'check' && missingTotal) process.exit(1);

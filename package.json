@@ -1,0 +1,24 @@
+{
+  "name": "la-madia",
+  "private": true,
+  "type": "module",
+  "description": "La Madia: dough calculator PWA",
+  "scripts": {
+    "dev": "node scripts/build.mjs --dev --serve",
+    "build": "node scripts/build.mjs",
+    "test": "TZ=Europe/Rome node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e/smoke.mjs",
+    "test:security": "node test/e2e/security.mjs",
+    "audit": "TZ=Europe/Rome node scripts/audit-recipes.mjs && TZ=Europe/Rome node scripts/audit-yeast.mjs",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

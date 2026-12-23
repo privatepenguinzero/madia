@@ -1,0 +1,6 @@
+.claude/
+dist/
+.wrangler/
+supabase/
+node_modules/
+.superpowers/

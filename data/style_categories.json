@@ -1,0 +1,6 @@
+[
+{"id":"pizza","sort":10,"names":{"de":"Pizza","en":"Pizza","es":"Pizza","fr":"Pizza","it":"Pizza"},"icon":null},
+{"id":"focaccia","sort":20,"names":{"de":"Focaccia","en":"Focaccia","es":"Focaccia","fr":"Focaccia","it":"Focaccia"},"icon":null},
+{"id":"pane","sort":30,"names":{"de":"Brot","en":"Bread","es":"Pan","fr":"Pain","it":"Pane"},"icon":null},
+{"id":"snack","sort":40,"names":{"de":"Knabbergebäck","en":"Baked snacks","es":"Snacks horneados","fr":"Snacks au four","it":"Snack da forno"},"icon":"grissini"}
+]
