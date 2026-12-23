@@ -39,6 +39,9 @@ async function run(browserType, device, label) {
   // Home hero: the dough, the times and the curve together, the main action in the bar under them.
   check(await p.locator('#hero #curve svg').count() === 1 && await p.locator('#hero #heroDough').count() === 1 && await p.locator('#hero #summaryGuide').count() === 1, 'hero holds dough, curve and the guide button');
   const sAt = () => p.evaluate(() => getComputedStyle(document.getElementById('heroDough')).getPropertyValue('--s').trim());
+  // To the middle of the screen: lower down the tab bar covers the curve and takes the pointer.
+  await p.evaluate(() => document.querySelector('#curve svg').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await p.waitForTimeout(300);
   const bb = await p.locator('#curve svg').boundingBox();
   await p.mouse.move(bb.x + bb.width * 0.9, bb.y + bb.height * 0.4);
   const sEnd = await sAt();
@@ -290,9 +293,11 @@ async function run(browserType, device, label) {
   await browser.close();
 }
 
-await run(chromium, 'Pixel 7', 'Chromium · Android');
+// One engine only: npm run test:e2e -- chromium (or webkit).
+const only = process.argv[2];
+if (only !== 'webkit') await run(chromium, 'Pixel 7', 'Chromium · Android');
 // WebKit needs system libraries that only some Linux distributions have (CI: ubuntu-latest has them).
-try { await run(webkit, 'iPhone 13', 'WebKit · iPhone'); }
+try { if (only !== 'chromium') await run(webkit, 'iPhone 13', 'WebKit · iPhone'); }
 catch (e) { if (/missing dependencies|Executable doesn't exist/.test(e.message)) console.log('\nWebKit · iPhone: skipped, browser not runnable here'); else throw e; }
 close();
 console.log(failures.length ? `\n${failures.length} failed` : '\nall passed');
